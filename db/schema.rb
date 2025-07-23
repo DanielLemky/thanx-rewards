@@ -10,7 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_23_165021) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_23_165124) do
+  create_table "rewards", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description"
+    t.integer "points_cost", null: false
+    t.boolean "available", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["available"], name: "index_rewards_on_available"
+    t.index ["points_cost"], name: "index_rewards_on_points_cost"
+    t.check_constraint "points_cost > 0", name: "points_cost_positive"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "first_name", null: false
     t.string "last_name", null: false
