@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_23_042016) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_23_165021) do
   create_table "users", force: :cascade do |t|
     t.string "first_name", null: false
     t.string "last_name", null: false
@@ -18,6 +18,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_23_042016) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "points_balance", default: 0, null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.check_constraint "points_balance >= 0", name: "points_balance_non_negative"
   end
 end
