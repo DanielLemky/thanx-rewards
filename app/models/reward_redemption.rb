@@ -16,12 +16,18 @@ class RewardRedemption < ApplicationRecord
   validate :points_spent_matches_reward_cost
   validate :user_had_sufficient_balance_at_redemption
 
+  before_validation :set_redeemed_at, on: :create
+
   scope :recent, -> { order(redeemed_at: :desc) }
   scope :for_user, ->(user) { where(user: user) }
   scope :this_month, -> { where(redeemed_at: Time.current.beginning_of_month..Time.current.end_of_month) }
   scope :by_points_spent, -> { order(:points_spent) }
 
   private
+
+  def set_redeemed_at
+    self.redeemed_at ||= Time.current
+  end
 
   def points_spent_matches_reward_cost
     return unless reward && points_spent
