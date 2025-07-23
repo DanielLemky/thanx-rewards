@@ -88,3 +88,63 @@
 .redemption-confirmation__confirm-btn:hover {
   background-color: #218838;
 }
+
+.redemption-confirmation__status {
+  text-align: center;
+  padding: 20px;
+  border-radius: 4px;
+}
+
+.redemption-confirmation__status h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2em;
+}
+
+.redemption-confirmation__status p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.redemption-confirmation__status--success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.redemption-confirmation__status--success h3 {
+  color: #155724;
+}
+
+.redemption-confirmation__status--error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.redemption-confirmation__status--error h3 {
+  color: #721c24;
+}
+
+.redemption-confirmation__status--loading {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+.redemption-confirmation__status--loading h3 {
+  color: #0c5460;
+}
+
+.redemption-confirmation__ok-btn {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.redemption-confirmation__ok-btn:hover {
+  background-color: #0056b3;
+}

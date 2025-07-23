@@ -18,6 +18,8 @@ const Dashboard = ({ user, onLogout }) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [activeTab, setActiveTab] = useState('rewards');
   const [confirmationReward, setConfirmationReward] = useState(null);
+  const [redemptionStatus, setRedemptionStatus] = useState(null);
+  const [redemptionError, setRedemptionError] = useState('');
 
   useEffect(() => {
     loadInitialData();
@@ -65,20 +67,25 @@ const Dashboard = ({ user, onLogout }) => {
 
   const handleRedeemClick = (reward) => {
     setConfirmationReward(reward);
+    setRedemptionStatus(null);
+    setRedemptionError('');
   };
 
   const handleConfirmRedemption = async () => {
     if (!confirmationReward) return;
 
     setIsLoading(true);
+    setRedemptionStatus('loading');
+    setRedemptionError('');
     setErrorMessage('');
 
     try {
       await apiService.redeemReward(confirmationReward.id);
       await refreshData();
-      setConfirmationReward(null);
+      setRedemptionStatus('success');
     } catch (error) {
-      setErrorMessage(error.message || 'Failed to redeem reward');
+      setRedemptionStatus('error');
+      setRedemptionError(error.message || 'Failed to redeem reward');
       console.error('Redemption failed:', error);
     } finally {
       setIsLoading(false);
@@ -87,6 +94,8 @@ const Dashboard = ({ user, onLogout }) => {
 
   const handleCancelRedemption = () => {
     setConfirmationReward(null);
+    setRedemptionStatus(null);
+    setRedemptionError('');
   };
 
   const handleDismissError = () => {
@@ -138,6 +147,9 @@ const Dashboard = ({ user, onLogout }) => {
         user={currentUser}
         onConfirm={handleConfirmRedemption}
         onCancel={handleCancelRedemption}
+        status={redemptionStatus}
+        isLoading={isLoading}
+        errorMessage={redemptionError}
       />
     </div>
   );
