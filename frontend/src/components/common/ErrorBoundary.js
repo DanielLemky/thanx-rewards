@@ -1,4 +1,5 @@
 import React from 'react';
+import './ErrorBoundary.css';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -15,8 +16,7 @@ class ErrorBoundary extends React.Component {
       error: error,
       errorInfo: errorInfo
     });
-    
-    // Log error to console in development
+
     if (process.env.NODE_ENV === 'development') {
       console.error('ErrorBoundary caught an error:', error, errorInfo);
     }
@@ -25,53 +25,25 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{
-          padding: '40px',
-          textAlign: 'center',
-          backgroundColor: '#f8f9fa',
-          border: '1px solid #e9ecef',
-          borderRadius: '8px',
-          margin: '20px'
-        }}>
-          <h2 style={{ color: '#dc3545', marginBottom: '20px' }}>
+        <div className="error-boundary">
+          <h2 className="error-boundary__title">
             Something went wrong
           </h2>
-          <p style={{ color: '#666', marginBottom: '20px' }}>
+          <p className="error-boundary__message">
             We're sorry, but something unexpected happened. Please try refreshing the page.
           </p>
           <button
             onClick={() => window.location.reload()}
-            style={{
-              padding: '10px 20px',
-              backgroundColor: '#007bff',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '14px',
-              fontWeight: '500'
-            }}
+            className="error-boundary__refresh-btn"
           >
             Refresh Page
           </button>
           {process.env.NODE_ENV === 'development' && this.state.error && (
-            <details style={{ 
-              marginTop: '20px', 
-              textAlign: 'left',
-              backgroundColor: '#fff3cd',
-              padding: '15px',
-              borderRadius: '4px',
-              border: '1px solid #ffeaa7'
-            }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 'bold' }}>
+            <details className="error-boundary__debug-details">
+              <summary className="error-boundary__debug-summary">
                 Error Details (Development Only)
               </summary>
-              <pre style={{ 
-                marginTop: '10px', 
-                fontSize: '12px', 
-                color: '#856404',
-                whiteSpace: 'pre-wrap'
-              }}>
+              <pre className="error-boundary__debug-content">
                 {this.state.error && this.state.error.toString()}
                 <br />
                 {this.state.errorInfo.componentStack}

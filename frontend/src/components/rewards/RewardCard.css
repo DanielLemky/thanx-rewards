@@ -1,0 +1,61 @@
+.reward-card {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+.reward-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.reward-card__title {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.reward-card__description {
+  margin: 0 0 15px 0;
+  color: #666;
+  line-height: 1.4;
+}
+
+.reward-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.reward-card__cost {
+  font-size: 16px;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.reward-card__button {
+  padding: 8px 16px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.reward-card__button--enabled {
+  background-color: #28a745;
+}
+
+.reward-card__button--enabled:hover {
+  background-color: #218838;
+}
+
+.reward-card__button--disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}

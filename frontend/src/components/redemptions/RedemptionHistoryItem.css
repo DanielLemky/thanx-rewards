@@ -1,0 +1,41 @@
+.redemption-history-item {
+  border: 1px solid #e9ecef;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+}
+
+.redemption-history-item__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.redemption-history-item__info h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.redemption-history-item__description {
+  margin: 5px 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.redemption-history-item__details {
+  text-align: right;
+  min-width: 120px;
+}
+
+.redemption-history-item__points {
+  font-weight: bold;
+  color: #dc3545;
+  font-size: 16px;
+}
+
+.redemption-history-item__date {
+  font-size: 12px;
+  color: #6c757d;
+  margin-top: 4px;
+}

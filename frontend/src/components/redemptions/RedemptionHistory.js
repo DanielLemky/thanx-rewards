@@ -1,5 +1,6 @@
 import React from 'react';
 import RedemptionHistoryItem from './RedemptionHistoryItem';
+import './RedemptionHistory.css';
 
 const RedemptionHistory = ({ redemptions }) => {
   const formatDate = (dateString) => {
@@ -14,20 +15,14 @@ const RedemptionHistory = ({ redemptions }) => {
 
   return (
     <div>
-      <h2 style={{ marginBottom: '20px', color: '#333' }}>Redemption History</h2>
+      <h2 className="redemption-history__title">Redemption History</h2>
       {redemptions.length === 0 ? (
-        <div style={{ 
-          textAlign: 'center', 
-          padding: '40px', 
-          color: '#666',
-          backgroundColor: '#f8f9fa',
-          borderRadius: '8px'
-        }}>
-          <h3 style={{ margin: '0 0 10px 0' }}>No redemptions yet</h3>
-          <p style={{ margin: 0 }}>Start redeeming rewards to see your history here!</p>
+        <div className="redemption-history__empty">
+          <h3>No redemptions yet</h3>
+          <p>Start redeeming rewards to see your history here!</p>
         </div>
       ) : (
-        <div style={{ display: 'grid', gap: '15px' }}>
+        <div className="redemption-history__grid">
           {redemptions.map((redemption) => (
             <RedemptionHistoryItem
               key={redemption.id}

@@ -1,0 +1,25 @@
+.rewards-list__title {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.rewards-list__grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.rewards-list__empty {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.rewards-list__empty h3 {
+  margin: 0 0 10px 0;
+  color: #666;
+}
+
+.rewards-list__empty p {
+  margin: 0;
+}

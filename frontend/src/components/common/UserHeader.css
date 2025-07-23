@@ -1,0 +1,40 @@
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.user-header__info h1 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.user-header__points-balance {
+  font-size: 18px;
+  color: #007bff;
+  background-color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #007bff;
+  display: inline-block;
+}
+
+.user-header__logout-btn {
+  padding: 10px 20px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.user-header__logout-btn:hover {
+  background-color: #c82333;
+}

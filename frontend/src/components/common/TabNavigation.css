@@ -1,0 +1,33 @@
+.tab-navigation {
+  border-bottom: 2px solid #e9ecef;
+  margin-bottom: 30px;
+  background-color: #fff;
+}
+
+.tab-navigation__button {
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  margin-right: 2px;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tab-navigation__button--active {
+  background-color: #007bff;
+  color: white;
+  border-bottom: 2px solid #007bff;
+}
+
+.tab-navigation__button--inactive {
+  background-color: transparent;
+  color: #007bff;
+}
+
+.tab-navigation__button:hover:not(.tab-navigation__button--active) {
+  background-color: #f8f9fa;
+}

@@ -1,0 +1,90 @@
+.redemption-confirmation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.redemption-confirmation__modal {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.redemption-confirmation__title {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.redemption-confirmation__content {
+  margin-bottom: 25px;
+}
+
+.redemption-confirmation__reward-name {
+  margin: 0 0 10px 0;
+  color: #007bff;
+}
+
+.redemption-confirmation__reward-description {
+  margin: 0 0 15px 0;
+  color: #666;
+}
+
+.redemption-confirmation__details {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+}
+
+.redemption-confirmation__detail-row {
+  margin-bottom: 10px;
+}
+
+.redemption-confirmation__detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.redemption-confirmation__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.redemption-confirmation__cancel-btn {
+  padding: 10px 20px;
+  border: 1px solid #6c757d;
+  background-color: white;
+  color: #6c757d;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.redemption-confirmation__cancel-btn:hover {
+  background-color: #f8f9fa;
+}
+
+.redemption-confirmation__confirm-btn {
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.redemption-confirmation__confirm-btn:hover {
+  background-color: #218838;
+}

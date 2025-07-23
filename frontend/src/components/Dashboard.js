@@ -7,6 +7,7 @@ import ErrorAlert from './common/ErrorAlert';
 import LoadingSpinner from './common/LoadingSpinner';
 import RewardsList from './rewards/RewardsList';
 import RedemptionHistory from './redemptions/RedemptionHistory';
+import './Dashboard.css';
 
 const Dashboard = ({ user, onLogout }) => {
   const [rewardsData, setRewardsData] = useState([]);
@@ -105,7 +106,7 @@ const Dashboard = ({ user, onLogout }) => {
   }
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '20px auto', padding: '20px' }}>
+    <div className="dashboard">
       <UserHeader user={currentUser} onLogout={onLogout} />
 
       <ErrorAlert

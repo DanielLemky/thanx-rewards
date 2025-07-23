@@ -1,0 +1,25 @@
+.redemption-history__title {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.redemption-history__grid {
+  display: grid;
+  gap: 15px;
+}
+
+.redemption-history__empty {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.redemption-history__empty h3 {
+  margin: 0 0 10px 0;
+}
+
+.redemption-history__empty p {
+  margin: 0;
+}

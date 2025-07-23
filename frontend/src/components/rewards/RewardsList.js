@@ -1,10 +1,11 @@
 import React from 'react';
 import RewardCard from './RewardCard';
+import './RewardsList.css';
 
 const RewardsList = ({ rewards, onRedeemClick, isLoading }) => {
   if (!rewards || rewards.length === 0) {
     return (
-      <div style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
+      <div className="rewards-list__empty">
         <h3>No rewards available</h3>
         <p>Check back later for new rewards!</p>
       </div>
@@ -13,12 +14,8 @@ const RewardsList = ({ rewards, onRedeemClick, isLoading }) => {
 
   return (
     <div>
-      <h2 style={{ marginBottom: '20px', color: '#333' }}>Available Rewards</h2>
-      <div style={{ 
-        display: 'grid', 
-        gap: '20px',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))'
-      }}>
+      <h2 className="rewards-list__title">Available Rewards</h2>
+      <div className="rewards-list__grid">
         {rewards.map((reward) => (
           <RewardCard
             key={reward.id}
