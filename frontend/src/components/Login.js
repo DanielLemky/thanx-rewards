@@ -56,12 +56,6 @@ const Login = ({ onLogin }) => {
           {loading ? 'Logging in...' : 'Login'}
         </button>
       </form>
-      <div className="login__test-users">
-        <p>Test users:</p>
-        <p>john@example.com / password123 (1000 points)</p>
-        <p>jane@example.com / password123 (500 points)</p>
-        <p>bob@example.com / password123 (250 points)</p>
-      </div>
     </div>
   );
 };
