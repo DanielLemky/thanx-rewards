@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import apiService from '../services/api';
+import RedemptionConfirmation from './RedemptionConfirmation';
 
 const Dashboard = ({ user, onLogout }) => {
   const [rewards, setRewards] = useState([]);
@@ -8,6 +9,7 @@ const Dashboard = ({ user, onLogout }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('rewards');
+  const [confirmationReward, setConfirmationReward] = useState(null);
 
   useEffect(() => {
     loadData();
@@ -28,19 +30,30 @@ const Dashboard = ({ user, onLogout }) => {
     }
   };
 
-  const handleRedeem = async (rewardId) => {
+  const handleRedeemClick = (reward) => {
+    setConfirmationReward(reward);
+  };
+
+  const handleConfirmRedeem = async () => {
+    if (!confirmationReward) return;
+    
     setLoading(true);
     setError('');
 
     try {
-      await apiService.redeemReward(rewardId);
-      await loadData(); // Refresh data
+      await apiService.redeemReward(confirmationReward.id);
+      await loadData();
+      setConfirmationReward(null);
       setError('');
     } catch (error) {
       setError(error.message);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleCancelRedeem = () => {
+    setConfirmationReward(null);
   };
 
   const formatDate = (dateString) => {
@@ -111,7 +124,7 @@ const Dashboard = ({ user, onLogout }) => {
                     {reward.points_cost} points
                   </span>
                   <button
-                    onClick={() => handleRedeem(reward.id)}
+                    onClick={() => handleRedeemClick(reward)}
                     disabled={!reward.sufficient_balance || loading}
                     style={{
                       padding: '8px 16px',
@@ -158,6 +171,13 @@ const Dashboard = ({ user, onLogout }) => {
           )}
         </div>
       )}
+
+      <RedemptionConfirmation
+        reward={confirmationReward}
+        user={currentUser}
+        onConfirm={handleConfirmRedeem}
+        onCancel={handleCancelRedeem}
+      />
     </div>
   );
 };
