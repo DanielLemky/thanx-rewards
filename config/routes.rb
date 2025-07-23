@@ -10,6 +10,7 @@ Rails.application.routes.draw do
       post "auth/login", to: "auth#login"
       get "user", to: "users#show"
       resources :rewards, only: [ :index ]
+      resources :redemptions, only: [ :index, :create ]
     end
   end
 end
