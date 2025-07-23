@@ -9,6 +9,7 @@ Rails.application.routes.draw do
     namespace :v1 do
       post "auth/login", to: "auth#login"
       get "user", to: "users#show"
+      resources :rewards, only: [ :index ]
     end
   end
 end
