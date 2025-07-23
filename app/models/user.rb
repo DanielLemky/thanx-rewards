@@ -15,6 +15,25 @@ class User < ApplicationRecord
     JWT.encode({ user_id: id, exp: 24.hours.from_now.to_i }, Rails.application.secret_key_base)
   end
 
+  def sufficient_balance?(points_needed)
+    points_balance >= points_needed
+  end
+
+  def deduct_points!(amount)
+    with_lock do
+      reload
+      raise InsufficientPointsError, "Not enough points" unless sufficient_balance?(amount)
+
+      update!(points_balance: points_balance - amount)
+    end
+  end
+
+  def add_points!(amount)
+    with_lock do
+      update!(points_balance: points_balance + amount)
+    end
+  end
+
   private
 
   def normalize_email
