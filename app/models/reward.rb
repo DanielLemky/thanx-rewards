@@ -6,5 +6,4 @@ class Reward < ApplicationRecord
   validates :available, inclusion: { in: [ true, false ] }
 
   scope :available, -> { where(available: true) }
-  scope :affordable_for, ->(points) { where("points_cost <= ?", points) }
 end
