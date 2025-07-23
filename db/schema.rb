@@ -10,7 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_23_165124) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_23_165221) do
+  create_table "reward_redemptions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "reward_id", null: false
+    t.integer "points_spent", null: false
+    t.datetime "redeemed_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["redeemed_at"], name: "index_reward_redemptions_on_redeemed_at"
+    t.index ["reward_id"], name: "index_reward_redemptions_on_reward_id"
+    t.index ["user_id", "redeemed_at"], name: "index_reward_redemptions_on_user_id_and_redeemed_at"
+    t.index ["user_id"], name: "index_reward_redemptions_on_user_id"
+    t.check_constraint "points_spent > 0", name: "points_spent_positive"
+  end
+
   create_table "rewards", force: :cascade do |t|
     t.string "name", null: false
     t.text "description"
@@ -34,4 +48,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_23_165124) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.check_constraint "points_balance >= 0", name: "points_balance_non_negative"
   end
+
+  add_foreign_key "reward_redemptions", "rewards"
+  add_foreign_key "reward_redemptions", "users"
 end

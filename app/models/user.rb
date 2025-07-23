@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   has_secure_password
+  has_many :reward_redemptions, dependent: :destroy
 
   validates :email_address, presence: true, uniqueness: { case_sensitive: false }
   validates :first_name, :last_name, presence: true
