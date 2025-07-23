@@ -1,9 +1,6 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# This file loads the appropriate seed file based on the current environment
+# To add seed data, add data to the appropriate seed file:
+# - db/seeds/development.rb
+# - db/seeds/production.rb
+
+load Rails.root.join("db", "seeds", "#{Rails.env.downcase}.rb")
