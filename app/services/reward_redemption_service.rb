@@ -31,8 +31,8 @@ class RewardRedemptionService
       user.with_lock do
         user.reload
 
-        return failure_result("Reward is not available") unless reward.available?
-        return failure_result("Insufficient points") unless user.sufficient_balance?(reward.points_cost)
+        return failure_result("This reward is currently unavailable.") unless reward.available?
+        return failure_result("Insufficient points. You need #{reward.points_cost} points but only have #{user.points_balance}.") unless user.sufficient_balance?(reward.points_cost)
 
         user.deduct_points!(reward.points_cost)
 
