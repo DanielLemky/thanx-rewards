@@ -1,32 +1,64 @@
 import React, { useState, useEffect } from 'react';
 import apiService from '../services/api';
 import RedemptionConfirmation from './RedemptionConfirmation';
+import UserHeader from './common/UserHeader';
+import TabNavigation from './common/TabNavigation';
+import ErrorAlert from './common/ErrorAlert';
+import LoadingSpinner from './common/LoadingSpinner';
+import RewardsList from './rewards/RewardsList';
+import RedemptionHistory from './redemptions/RedemptionHistory';
 
 const Dashboard = ({ user, onLogout }) => {
-  const [rewards, setRewards] = useState([]);
-  const [redemptions, setRedemptions] = useState([]);
+  const [rewardsData, setRewardsData] = useState([]);
+  const [redemptionsData, setRedemptionsData] = useState([]);
   const [currentUser, setCurrentUser] = useState(user);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
   const [activeTab, setActiveTab] = useState('rewards');
   const [confirmationReward, setConfirmationReward] = useState(null);
 
   useEffect(() => {
-    loadData();
+    loadInitialData();
   }, []);
 
-  const loadData = async () => {
+  const loadInitialData = async () => {
+    setIsInitialLoading(true);
+    setErrorMessage('');
+
     try {
-      const [rewardsData, redemptionsData, userData] = await Promise.all([
+      const [rewards, redemptions, userData] = await Promise.all([
         apiService.getRewards(),
         apiService.getRedemptions(),
         apiService.getCurrentUser()
       ]);
-      setRewards(rewardsData);
-      setRedemptions(redemptionsData);
+
+      setRewardsData(rewards);
+      setRedemptionsData(redemptions);
       setCurrentUser(userData);
     } catch (error) {
-      setError('Failed to load data');
+      setErrorMessage('Failed to load data. Please try again.');
+      console.error('Failed to load initial data:', error);
+    } finally {
+      setIsInitialLoading(false);
+    }
+  };
+
+  const refreshData = async () => {
+    try {
+      const [rewards, redemptions, userData] = await Promise.all([
+        apiService.getRewards(),
+        apiService.getRedemptions(),
+        apiService.getCurrentUser()
+      ]);
+
+      setRewardsData(rewards);
+      setRedemptionsData(redemptions);
+      setCurrentUser(userData);
+      setErrorMessage('');
+    } catch (error) {
+      setErrorMessage('Failed to refresh data');
+      console.error('Failed to refresh data:', error);
     }
   };
 
@@ -34,149 +66,77 @@ const Dashboard = ({ user, onLogout }) => {
     setConfirmationReward(reward);
   };
 
-  const handleConfirmRedeem = async () => {
+  const handleConfirmRedemption = async () => {
     if (!confirmationReward) return;
-    
-    setLoading(true);
-    setError('');
+
+    setIsLoading(true);
+    setErrorMessage('');
 
     try {
       await apiService.redeemReward(confirmationReward.id);
-      await loadData();
+      await refreshData();
       setConfirmationReward(null);
-      setError('');
     } catch (error) {
-      setError(error.message);
+      setErrorMessage(error.message || 'Failed to redeem reward');
+      console.error('Redemption failed:', error);
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   };
 
-  const handleCancelRedeem = () => {
+  const handleCancelRedemption = () => {
     setConfirmationReward(null);
   };
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString();
+  const handleDismissError = () => {
+    setErrorMessage('');
   };
 
+  const handleRetryLoadData = () => {
+    if (isInitialLoading) {
+      loadInitialData();
+    } else {
+      refreshData();
+    }
+  };
+
+  if (isInitialLoading) {
+    return <LoadingSpinner message="Loading your rewards dashboard..." size="large" />;
+  }
+
   return (
-    <div style={{ maxWidth: '800px', margin: '20px auto', padding: '20px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
-        <div>
-          <h1>Welcome, {currentUser.first_name}!</h1>
-          <p style={{ fontSize: '18px', color: '#007bff' }}>
-            Points Balance: <strong>{currentUser.points_balance}</strong>
-          </p>
-        </div>
-        <button 
-          onClick={onLogout}
-          style={{ padding: '8px 16px', backgroundColor: '#dc3545', color: 'white', border: 'none', cursor: 'pointer' }}
-        >
-          Logout
-        </button>
-      </div>
+    <div style={{ maxWidth: '1200px', margin: '20px auto', padding: '20px' }}>
+      <UserHeader user={currentUser} onLogout={onLogout} />
 
-      <div style={{ borderBottom: '1px solid #ddd', marginBottom: '20px' }}>
-        <button
-          onClick={() => setActiveTab('rewards')}
-          style={{
-            padding: '10px 20px',
-            border: 'none',
-            backgroundColor: activeTab === 'rewards' ? '#007bff' : 'transparent',
-            color: activeTab === 'rewards' ? 'white' : '#007bff',
-            cursor: 'pointer',
-            marginRight: '10px'
-          }}
-        >
-          Available Rewards
-        </button>
-        <button
-          onClick={() => setActiveTab('history')}
-          style={{
-            padding: '10px 20px',
-            border: 'none',
-            backgroundColor: activeTab === 'history' ? '#007bff' : 'transparent',
-            color: activeTab === 'history' ? 'white' : '#007bff',
-            cursor: 'pointer'
-          }}
-        >
-          Redemption History
-        </button>
-      </div>
+      <ErrorAlert
+        error={errorMessage}
+        onDismiss={handleDismissError}
+        showRetry={true}
+        onRetry={handleRetryLoadData}
+      />
 
-      {error && (
-        <div style={{ backgroundColor: '#f8d7da', color: '#721c24', padding: '10px', marginBottom: '20px', borderRadius: '4px' }}>
-          {error}
-        </div>
-      )}
+      <TabNavigation
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+      />
 
       {activeTab === 'rewards' && (
-        <div>
-          <h2>Available Rewards</h2>
-          <div style={{ display: 'grid', gap: '20px' }}>
-            {rewards.map((reward) => (
-              <div key={reward.id} style={{ border: '1px solid #ddd', padding: '20px', borderRadius: '8px' }}>
-                <h3>{reward.name}</h3>
-                <p>{reward.description}</p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '15px' }}>
-                  <span style={{ fontSize: '16px', fontWeight: 'bold' }}>
-                    {reward.points_cost} points
-                  </span>
-                  <button
-                    onClick={() => handleRedeemClick(reward)}
-                    disabled={!reward.sufficient_balance || loading}
-                    style={{
-                      padding: '8px 16px',
-                      backgroundColor: reward.sufficient_balance ? '#28a745' : '#6c757d',
-                      color: 'white',
-                      border: 'none',
-                      cursor: reward.sufficient_balance ? 'pointer' : 'not-allowed',
-                      borderRadius: '4px'
-                    }}
-                  >
-                    {loading ? 'Redeeming...' : reward.sufficient_balance ? 'Redeem' : 'Insufficient Points'}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <RewardsList
+          rewards={rewardsData}
+          onRedeemClick={handleRedeemClick}
+          isLoading={isLoading}
+        />
       )}
 
       {activeTab === 'history' && (
-        <div>
-          <h2>Redemption History</h2>
-          {redemptions.length === 0 ? (
-            <p>No redemptions yet.</p>
-          ) : (
-            <div style={{ display: 'grid', gap: '15px' }}>
-              {redemptions.map((redemption) => (
-                <div key={redemption.id} style={{ border: '1px solid #ddd', padding: '15px', borderRadius: '8px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div>
-                      <h4>{redemption.reward.name}</h4>
-                      <p style={{ margin: '5px 0', color: '#666' }}>{redemption.reward.description}</p>
-                    </div>
-                    <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontWeight: 'bold' }}>{redemption.points_spent} points</div>
-                      <div style={{ fontSize: '14px', color: '#666' }}>
-                        {formatDate(redemption.redeemed_at)}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <RedemptionHistory redemptions={redemptionsData} />
       )}
 
       <RedemptionConfirmation
         reward={confirmationReward}
         user={currentUser}
-        onConfirm={handleConfirmRedeem}
-        onCancel={handleCancelRedeem}
+        onConfirm={handleConfirmRedemption}
+        onCancel={handleCancelRedemption}
       />
     </div>
   );

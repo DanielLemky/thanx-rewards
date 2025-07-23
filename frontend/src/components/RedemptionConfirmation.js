@@ -27,7 +27,7 @@ const RedemptionConfirmation = ({ reward, user, onConfirm, onCancel }) => {
         <h2 style={{ marginTop: 0, marginBottom: '20px', color: '#333' }}>
           Confirm Redemption
         </h2>
-        
+
         <div style={{ marginBottom: '25px' }}>
           <h3 style={{ margin: '0 0 10px 0', color: '#007bff' }}>
             {reward.name}
@@ -35,10 +35,10 @@ const RedemptionConfirmation = ({ reward, user, onConfirm, onCancel }) => {
           <p style={{ margin: '0 0 15px 0', color: '#666' }}>
             {reward.description}
           </p>
-          
-          <div style={{ 
-            backgroundColor: '#f8f9fa', 
-            padding: '15px', 
+
+          <div style={{
+            backgroundColor: '#f8f9fa',
+            padding: '15px',
             borderRadius: '4px',
             border: '1px solid #e9ecef'
           }}>

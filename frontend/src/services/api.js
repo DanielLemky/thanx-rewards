@@ -44,7 +44,7 @@ class ApiService {
       method: 'POST',
       body: JSON.stringify({ auth: { email, password } }),
     });
-    
+
     this.setToken(data.token);
     return data;
   }
