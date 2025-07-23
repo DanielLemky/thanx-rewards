@@ -1,9 +1,33 @@
 class User < ApplicationRecord
+  include ValidationConstants
+
   has_secure_password
   has_many :reward_redemptions, dependent: :destroy
 
-  validates :email_address, presence: true, uniqueness: { case_sensitive: false }
-  validates :first_name, :last_name, presence: true
+  validates :first_name,
+    presence: true,
+    length: { minimum: MIN_NAME_LENGTH, maximum: MAX_NAME_LENGTH }
+
+  validates :last_name,
+    presence: true,
+    length: { minimum: MIN_NAME_LENGTH, maximum: MAX_NAME_LENGTH }
+
+  validates :email_address,
+    presence: true,
+    uniqueness: { case_sensitive: false },
+    format: { with: EMAIL_REGEX, message: "must be a valid email address" }
+
+  validates :points_balance,
+    presence: true,
+    numericality: {
+      greater_than_or_equal_to: MIN_POINTS_BALANCE,
+      only_integer: true
+    }
+
+  validates :password,
+    length: { minimum: MIN_PASSWORD_LENGTH, maximum: MAX_PASSWORD_LENGTH },
+    allow_nil: true
+
   before_save :normalize_email
 
   def self.authenticate(email, password)

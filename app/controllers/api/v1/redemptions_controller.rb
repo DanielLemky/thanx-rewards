@@ -28,8 +28,6 @@ class Api::V1::RedemptionsController < Api::V1::BaseController
     result = RewardRedemptionService.redeem(user: current_user, reward: reward)
 
     if result.success?
-      current_user.reload
-
       render_success({
         id: result.redemption.id,
         reward: {
@@ -38,8 +36,7 @@ class Api::V1::RedemptionsController < Api::V1::BaseController
           description: result.redemption.reward.description
         },
         points_spent: result.redemption.points_spent,
-        redeemed_at: result.redemption.redeemed_at.iso8601,
-        user_points_balance: current_user.points_balance
+        redeemed_at: result.redemption.redeemed_at.iso8601
       }, :created)
     else
       render_error(result.error)

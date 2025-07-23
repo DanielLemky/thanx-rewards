@@ -28,38 +28,42 @@ class RewardRedemptionService
 
   def redeem
     ActiveRecord::Base.transaction do
-      @user.with_lock do
-        @user.reload
+      user.with_lock do
+        user.reload
 
-        unless @reward.available?
-          return Result.new(success: false, error: "Reward is not available")
-        end
+        return failure_result("Reward is not available") unless reward.available?
+        return failure_result("Insufficient points") unless user.sufficient_balance?(reward.points_cost)
 
-        unless @user.sufficient_balance?(@reward.points_cost)
-          return Result.new(success: false, error: "Insufficient points")
-        end
+        user.deduct_points!(reward.points_cost)
 
-        @user.deduct_points!(@reward.points_cost)
-
-        redemption = RewardRedemption.create!(
-          user: @user,
-          reward: @reward,
-          points_spent: @reward.points_cost,
+        reward_redemption = RewardRedemption.create!(
+          user: user,
+          reward: reward,
+          points_spent: reward.points_cost,
           redeemed_at: Time.current
         )
 
-        Result.new(success: true, redemption: redemption)
+        success_result(reward_redemption)
       end
     end
-  rescue InsufficientPointsError => e
-    Result.new(success: false, error: e.message)
-  rescue ActiveRecord::RecordInvalid => e
-    Result.new(success: false, error: e.message)
-  rescue StandardError => e
-    Result.new(success: false, error: "An error occurred during redemption")
+  rescue InsufficientPointsError => exception
+    failure_result(exception.message)
+  rescue ActiveRecord::RecordInvalid => exception
+    failure_result(exception.message)
+  rescue StandardError => exception
+    Rails.logger.error "Redemption service error: #{exception.message}"
+    failure_result("An error occurred during redemption")
   end
 
   private
 
   attr_reader :user, :reward
+
+  def success_result(redemption)
+    Result.new(success: true, redemption: redemption)
+  end
+
+  def failure_result(error_message)
+    Result.new(success: false, error: error_message)
+  end
 end
