@@ -1,4 +1,6 @@
-class Api::V1::AuthController < ApplicationController
+class Api::V1::AuthController < Api::V1::BaseController
+  skip_before_action :authenticate_user!
+
   def login
     user = User.authenticate(auth_params[:email], auth_params[:password])
 
@@ -23,13 +25,5 @@ class Api::V1::AuthController < ApplicationController
 
   def auth_params
     params.require(:auth).permit(:email, :password)
-  end
-
-  def render_error(message, status = :unprocessable_entity)
-    render json: { error: message }, status: status
-  end
-
-  def render_success(data, status = :ok)
-    render json: data, status: status
   end
 end
