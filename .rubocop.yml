@@ -1,6 +1,13 @@
 # Omakase Ruby styling for Rails
 inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 
+# Exclude frontend directory from RuboCop analysis
+AllCops:
+  Exclude:
+    - 'frontend/**/*'
+    - 'node_modules/**/*'
+    - 'vendor/**/*'
+
 # Overwrite or add rules to create your own house style
 #
 # # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
