@@ -5,7 +5,7 @@ const UserHeader = ({ user, onLogout }) => {
   return (
     <div className="user-header">
       <div className="user-header__info">
-        <h1>Welcome, {user.first_name}!</h1>
+        <h1>Hi {user.first_name}!</h1>
         <div className="user-header__points-balance">
           <strong>Points Balance: {user.points_balance}</strong>
         </div>
