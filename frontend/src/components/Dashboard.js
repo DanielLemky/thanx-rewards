@@ -41,7 +41,6 @@ const Dashboard = ({ user, onLogout }) => {
       setCurrentUser(userData);
     } catch (error) {
       setErrorMessage('Failed to load data. Please try again.');
-      console.error('Failed to load initial data:', error);
     } finally {
       setIsInitialLoading(false);
     }
@@ -61,7 +60,6 @@ const Dashboard = ({ user, onLogout }) => {
       setErrorMessage('');
     } catch (error) {
       setErrorMessage('Failed to refresh data');
-      console.error('Failed to refresh data:', error);
     }
   };
 
@@ -86,7 +84,6 @@ const Dashboard = ({ user, onLogout }) => {
     } catch (error) {
       setRedemptionStatus('error');
       setRedemptionError(error.message || 'Failed to redeem reward');
-      console.error('Redemption failed:', error);
     } finally {
       setIsLoading(false);
     }
