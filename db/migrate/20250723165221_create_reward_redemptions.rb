@@ -9,7 +9,7 @@ class CreateRewardRedemptions < ActiveRecord::Migration[8.0]
       t.timestamps
     end
 
-    add_index :reward_redemptions, [:user_id, :redeemed_at]
+    add_index :reward_redemptions, [ :user_id, :redeemed_at ]
     add_index :reward_redemptions, :redeemed_at
     add_check_constraint :reward_redemptions, "points_spent > 0", name: "points_spent_positive"
   end
