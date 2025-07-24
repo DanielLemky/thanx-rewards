@@ -1,13 +1,19 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  name: MyString
-  description: MyText
-  points_cost: 1
-  available: false
+valid_reward:
+  name: "Free Coffee"
+  description: "Enjoy a complimentary coffee on us!"
+  points_cost: 100
+  available: true
 
-two:
-  name: MyString
-  description: MyText
-  points_cost: 1
+expensive_reward:
+  name: "Premium Gift Card"
+  description: "$50 gift card to your favorite store"
+  points_cost: 2500
+  available: true
+
+unavailable_reward:
+  name: "Out of Stock Item"
+  description: "This reward is currently unavailable"
+  points_cost: 500
   available: false

@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  user: one
-  reward: one
-  points_spent: 1
-  redeemed_at: 2025-07-23 11:52:21
+valid_redemption:
+  user: valid_user
+  reward: valid_reward
+  points_spent: 100
+  redeemed_at: <%= 1.day.ago %>
 
-two:
-  user: two
-  reward: two
-  points_spent: 1
-  redeemed_at: 2025-07-23 11:52:21
+another_redemption:
+  user: another_user
+  reward: expensive_reward
+  points_spent: 2500
+  redeemed_at: <%= 2.days.ago %>

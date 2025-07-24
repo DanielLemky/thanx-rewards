@@ -1,11 +1,29 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+valid_user:
+  first_name: "John"
+  last_name: "Doe"
+  email_address: "john.doe@example.com"
+  password_digest: "<%= BCrypt::Password.create('password123') %>"
+  points_balance: 1000
+
+another_user:
+  first_name: "Jane"
+  last_name: "Smith"
+  email_address: "jane.smith@example.com"
+  password_digest: "<%= BCrypt::Password.create('password456') %>"
+  points_balance: 500
+
+zero_points_user:
+  first_name: "Zero"
+  last_name: "Points"
+  email_address: "zero@example.com"
+  password_digest: "<%= BCrypt::Password.create('password789') %>"
+  points_balance: 0
+
+high_points_user:
+  first_name: "Rich"
+  last_name: "User"
+  email_address: "rich@example.com"
+  password_digest: "<%= BCrypt::Password.create('richpassword') %>"
+  points_balance: 10000

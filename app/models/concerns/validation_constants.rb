@@ -12,7 +12,7 @@ module ValidationConstants
 
   # Password validation constants
   MIN_PASSWORD_LENGTH = 8
-  MAX_PASSWORD_LENGTH = 128
+  MAX_PASSWORD_LENGTH = 72
 
   # Description validation constants
   MAX_DESCRIPTION_LENGTH = 500
