@@ -23,7 +23,7 @@ A full-stack rewards redemption system built with Rails API backend and React fr
 
 ## Setup Instructions
 
-### Quick Setup (Recommended)
+### Quick Setup (added for convenience)
 
 For first-time setup, run the automated setup script:
 
@@ -177,12 +177,21 @@ npm run lint:fix
 rails test
 ```
 
+### Backend Linting & Security Analysis
+```bash
+# Code style linting
+bundle exec rubocop
+
+# Security analysis
+bundle exec brakeman
+```
+
 ## Development Notes
 
 - The application uses CORS to allow React frontend to communicate with Rails API
 - JWT tokens are stored in localStorage for persistence
 - All redemptions are atomic operations with proper error handling
 - The database schema includes check constraints to prevent invalid data
-- Service objects handle business logic with proper transaction management
+- Service object handles business logic with proper transaction management
 - Error boundaries prevent React crashes and provide graceful fallbacks
 - ESLint enforces consistent code style across the frontend
